@@ -1,0 +1,29 @@
+<section class="page">
+    <header class="page__header">
+        <h1>Статьи</h1>
+        <a class="btn btn--primary" routerLink="/articles/new">Создать статью</a>
+    </header>
+
+    @if (articles().length === 0) {
+    <p class="empty">Пока нет статей. Создайте первую.</p>
+    } @else {
+    <ul class="list" aria-label="Список статей">
+        @for (article of articles(); track article.id) {
+        <li class="card">
+            <div class="card__content">
+                <h2>{{ article.title || 'Без названия' }}</h2>
+                <p class="meta">Обновлено: {{ article.updatedAt | date:'dd.MM.yyyy HH:mm' }}</p>
+            </div>
+
+            <div class="card__actions">
+                <a class="btn btn--mr" [routerLink]="['/articles', article.id, 'view']"
+                    style="margin-right: 8px;">Открыть</a>
+                <a class="btn" [routerLink]="['/articles', article.id, 'edit']"
+                    style="margin-right: 8px;">Редактировать</a>
+                <button class="btn btn--danger" type="button" (click)="deleteArticle(article.id)">Удалить</button>
+            </div>
+        </li>
+        }
+    </ul>
+    }
+</section>

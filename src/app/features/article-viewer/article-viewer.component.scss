@@ -1,0 +1,147 @@
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.page__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    gap: 1rem;
+}
+
+.viewer,
+.panel {
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    padding: 0.9rem;
+    background: #fff;
+}
+
+.content {
+    border: 1px solid #eee;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    min-height: 220px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.6;
+    user-select: text;
+}
+
+.highlight {
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-thickness: 0.2em;
+    cursor: help;
+}
+
+.form {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+textarea {
+    font: inherit;
+    border: 1px solid #bdbdbd;
+    border-radius: 0.375rem;
+    padding: 0.55rem;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid #005fcc;
+    outline-offset: 2px;
+}
+
+.annotation-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.annotation-item {
+    border: 1px solid #eee;
+    border-radius: 0.5rem;
+    padding: 0.55rem;
+}
+
+.swatch {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+    border: 1px solid #555;
+}
+
+.item-actions {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: 1px solid #bdbdbd;
+    background: #fff;
+    color: #1f1f1f;
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn--primary {
+    background: #005fcc;
+    border-color: #005fcc;
+    color: #fff;
+}
+
+.btn--danger {
+    background: #b3261e;
+    border-color: #b3261e;
+    color: #fff;
+}
+
+.hint {
+    color: #555;
+}
+
+.error {
+    color: #b3261e;
+    margin: 0;
+}
+
+.tooltip {
+    position: fixed;
+    max-width: 320px;
+    pointer-events: none;
+    background: #111;
+    color: #fff;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.375rem;
+    z-index: 1000;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}

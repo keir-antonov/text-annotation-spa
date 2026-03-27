@@ -1,0 +1,94 @@
+<section class="page">
+    @if (notFound()) {
+    <p class="error">Статья не найдена.</p>
+    } @else {
+    <header class="page__header">
+        <h1>{{ article()?.title }}</h1>
+        <div class="header-actions">
+            <a class="btn" routerLink="/articles" style="margin-right: 8px;">К списку</a>
+            <a class="btn" [routerLink]="['/articles', article()?.id, 'edit']"
+                style="margin-right: 8px;">Редактировать</a>
+        </div>
+    </header>
+
+    <div class="layout">
+        <article class="viewer">
+            <h2>Текст статьи</h2>
+            <p class="hint">Выделите фрагмент текста, затем заполните форму аннотации справа.</p>
+
+            <div #contentRef class="content" (mouseup)="onTextMouseUp()"
+                aria-label="Содержимое статьи для аннотирования">
+                @for (segment of segments(); track $index) {
+                @if (segment.type === 'plain') {
+                <span>{{ segment.text }}</span>
+                } @else {
+                <span class="highlight" [style.text-decoration-color]="segment.annotation.color"
+                    (mouseenter)="showTooltip($event, segment.annotation)" (mousemove)="moveTooltip($event)"
+                    (mouseleave)="hideTooltip()" [attr.aria-label]="'Аннотация: ' + segment.annotation.note">{{
+                    segment.text }}</span>
+                }
+                }
+            </div>
+        </article>
+
+        <aside class="panel" aria-label="Панель аннотаций">
+            <h2>{{ editingAnnotationId() ? 'Редактирование аннотации' : 'Новая аннотация' }}</h2>
+
+            @if (!selectedRange()) {
+            <p class="hint">Сначала выделите фрагмент текста в статье.</p>
+            } @else {
+            <p class="selection-preview">
+                Выделение: «{{ selectedRange()?.text }}»
+            </p>
+
+            <form class="form" [formGroup]="annotationForm" (ngSubmit)="saveAnnotation()" novalidate>
+                <label class="field">
+                    <span>Цвет подчеркивания</span>
+                    <input type="color" formControlName="color" aria-label="Цвет аннотации" />
+                </label>
+
+                <label class="field">
+                    <span>Примечание</span>
+                    <textarea rows="5" formControlName="note" aria-label="Текст примечания"></textarea>
+                </label>
+
+                @if (annotationForm.controls.note.touched && annotationForm.controls.note.invalid) {
+                <p class="error">Введите примечание (до 500 символов).</p>
+                }
+
+                <button class="btn btn--primary" type="submit">
+                    {{ editingAnnotationId() ? 'Сохранить изменения' : 'Добавить аннотацию' }}
+                </button>
+            </form>
+            }
+
+            <hr />
+
+            <h3>Список аннотаций</h3>
+            @if (annotations().length === 0) {
+            <p class="hint">Аннотаций пока нет.</p>
+            } @else {
+            <ul class="annotation-list">
+                @for (annotation of annotations(); track annotation.id) {
+                <li class="annotation-item">
+                    <span class="swatch" [style.background-color]="annotation.color" aria-hidden="true"></span>
+                    <p>{{ annotation.note }}</p>
+                    <div class="item-actions">
+                        <button class="btn" type="button" (click)="startEdit(annotation)">Изменить</button>
+                        <button class="btn btn--danger" type="button"
+                            (click)="deleteAnnotation(annotation.id)">Удалить</button>
+                    </div>
+                </li>
+                }
+            </ul>
+            }
+        </aside>
+    </div>
+
+    @if (tooltip().visible) {
+    <div class="tooltip" [style.left.px]="tooltip().x" [style.top.px]="tooltip().y" role="tooltip">
+        {{ tooltip().text }}
+    </div>
+    }
+    }
+</section>

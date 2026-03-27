@@ -1,0 +1,34 @@
+<section class="page">
+    <header class="page__header">
+        <h1>{{ isEditMode() ? 'Редактирование статьи' : 'Новая статья' }}</h1>
+        <a class="btn" routerLink="/articles">К списку</a>
+    </header>
+
+    @if (notFound()) {
+    <p class="error">Статья не найдена.</p>
+    } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+        <label class="field">
+            <span>Заголовок</span>
+            <input type="text" formControlName="title" maxlength="120" aria-label="Заголовок статьи" />
+        </label>
+
+        @if (form.controls.title.touched && form.controls.title.invalid) {
+        <p class="error">Укажите заголовок (до 120 символов).</p>
+        }
+
+        <label class="field">
+            <span>Текст статьи</span>
+            <textarea formControlName="content" rows="16" aria-label="Текст статьи"></textarea>
+        </label>
+
+        @if (form.controls.content.touched && form.controls.content.invalid) {
+        <p class="error">Текст статьи обязателен.</p>
+        }
+
+        <div class="actions">
+            <button type="submit" class="btn btn--primary">Сохранить</button>
+        </div>
+    </form>
+    }
+</section>
